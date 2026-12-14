@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ITI Registration Portal</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2ff;
+    color: #1e293b;
+}
+
+header {
+    background: linear-gradient(120deg, #172554, #6d28d9);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    margin: 0 0 10px;
+    font-size: 30px;
+}
+
+header p {
+    margin: 0;
+    color: #ddd6fe;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.welcome {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #cbd5e1;
+}
+
+.trainer {
+    border-top: 6px solid #6d28d9;
+}
+
+.student {
+    border-top: 6px solid #0284c7;
+}
+
+h2 {
+    text-align: center;
+    color: #172554;
+    margin-top: 5px;
+}
+
+h3 {
+    color: #6d28d9;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 8px;
+    margin-top: 25px;
+}
+
+label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 4px #c4b5fd;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.gender {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.gender label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: normal;
+}
+
+.gender input {
+    width: auto;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    background: #172554;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #7c3aed;
+}
+
+.reset {
+    background: #64748b;
+    margin-top: 8px;
+}
+
+footer {
+    text-align: center;
+    background: #172554;
+    color: white;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+@media(max-width: 750px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ITI Registration Portal</h1>
+    <p>Trainer & Student Registration System</p>
+</header>
+
+<div class="container">
+
+<div class="welcome">
+    <h2>Welcome to ITI College</h2>
+    <p>Please fill your registration details below.</p>
+</div>
+
+<div class="cards">
+
+<!-- TRAINER FORM -->
+
+<div class="card trainer">
+
+<h2>👨‍🏫 Trainer Registration</h2>
+
+<form onsubmit="register(event, 'Trainer')">
+
+<h3>Personal Details</h3>
+
+<label>Full Name</label>
+<input type="text" name="name" placeholder="Enter full name" required>
+
+<label>Email Address</label>
+<input type="email" name="email" placeholder="Enter email" required>
+
+<label>Mobile Number</label>
+<input type="tel" name="mobile" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number" required>
+
+<label>Date of Birth</label>
+<input type="date" name="dob" required>
+
+<label>Gender</label>
+<div class="gender">
+<label><input type="radio" name="trainerGender" value="Male" required> Male</label>
+<label><input type="radio" name="trainerGender" value="Female"> Female</label>
+<label><input type="radio" name="trainerGender" value="Other"> Other</label>
+</div>
+
+<label>Address</label>
+<textarea name="address" rows="3" placeholder="Enter address" required></textarea>
+
+<h3>Professional Details</h3>
+
+<label>Qualification</label>
+<select name="qualification" required>
+<option value="">Select Qualification</option>
+<option>ITI</option>
+<option>Diploma</option>
+<option>Graduation</option>
+<option>Post Graduation</option>
+<option>Other</option>
+</select>
+
+<label>Trade / Subject</label>
+<input type="text" name="trade" placeholder="Enter trade or subject" required>
+
+<label>Experience</label>
+<select name="experience" required>
+<option value="">Select Experience</option>
+<option>Fresher</option>
+<option>1-2 Years</option>
+<option>3-5 Years</option>
+<option>5+ Years</option>
+</select>
+
+<label>College / Institute Name</label>
+<input type="text" name="institute" placeholder="Institute name" required>
+
+<label>Resume / CV Link</label>
+<input type="url" name="resume" placeholder="https://example.com">
+
+<label>Profile Photo</label>
+<input type="file" name="photo" accept="image/*">
+
+<button type="submit">Register as Trainer</button>
+<button type="reset" class="reset">Reset Form</button>
+
+</form>
+</div>
+
+
+<!-- STUDENT FORM -->
+
+<div class="card student">
+
+<h2>🎓 Student Registration</h2>
+
+<form onsubmit="register(event, 'Student')">
+
+<h3>Personal Details</h3>
+
+<label>Full Name</label>
+<input type="text" name="name" placeholder="Enter full name" required>
+
+<label>Father's Name</label>
+<input type="text" name="father" placeholder="Father's name" required>
+
+<label>Mother's Name</label>
+<input type="text" name="mother" placeholder="Mother's name">
+
+<label>Email Address</label>
+<input type="email" name="email" placeholder="Enter email" required>
+
+<label>Mobile Number</label>
+<input type="tel" name="mobile" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number" required>
+
+<label>Date of Birth</label>
+<input type="date" name="dob" required>
+
+<label>Gender</label>
+<div class="gender">
+<label><input type="radio" name="studentGender" value="Male" required> Male</label>
+<label><input type="radio" name="studentGender" value="Female"> Female</label>
+<label><input type="radio" name="studentGender" value="Other"> Other</label>
+</div>
+
+<label>Address</label>
+<textarea name="address" rows="3" placeholder="Enter address" required></textarea>
+
+<h3>Education Details</h3>
+
+<label>Last Qualification</label>
+<select name="qualification" required>
+<option value="">Select Qualification</option>
+<option>10th Pass</option>
+<option>12th Pass</option>
+<option>ITI</option>
+<option>Diploma</option>
+<option>Graduation</option>
+<option>Other</option>
+</select>
+
+<label>Board / University</label>
+<input type="text" name="board" placeholder="Enter board or university">
+
+<label>Passing Year</label>
+<input type="number" name="year" min="2000" max="2100" placeholder="Passing year">
+
+<h3>Course Details</h3>
+
+<label>Course / Trade</label>
+<select name="course" required>
+<option value="">Select Course</option>
+<option>Electrician</option>
+<option>Fitter</option>
+<option>COPA</option>
+<option>Welder</option>
+<option>Computer Operator</option>
+<option>Other</option>
+</select>
+
+<label>Admission Type</label>
+<select name="admission" required>
+<option value="">Select Admission Type</option>
+<option>New Admission</option>
+<option>Existing Student</option>
+</select>
+
+<label>College / Institute Name</label>
+<input type="text" name="institute" placeholder="Enter institute name" required>
+
+<label>Student Photo</label>
+<input type="file" name="photo" accept="image/*">
+
+<button type="submit">Register as Student</button>
+<button type="reset" class="reset">Reset Form</button>
+
+</form>
+</div>
+
+</div>
+</div>
+
+<footer>
+    <p>© 2026 ITI Registration Portal</p>
+    <p>Designed with HTML, CSS & JavaScript</p>
+</footer>
+
+<script>
+function register(event, role) {
+    event.preventDefault();
+
+    alert(role + " form submitted successfully!");
+
+    event.target.reset();
+}
+</script>
+
+</body>
+</html>
